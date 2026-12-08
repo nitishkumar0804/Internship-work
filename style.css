@@ -1,0 +1,273 @@
+
+/* ==================================
+   NITISH KUMAR - PORTFOLIO WEBSITE
+   Advanced CSS3 & Responsive Design
+================================== */
+
+/* 1. CSS Variables - Light Theme */
+
+:root {
+    --primary: #2563eb;
+    --secondary: #7c3aed;
+    --background: #f8fafc;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 8px 25px rgba(0,0,0,0.08);
+    --radius: 12px;
+    --transition: 0.3s ease;
+    color-scheme: light;
+}
+
+/* 2. Dark Theme - System Preference */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary: #60a5fa;
+        --secondary: #a78bfa;
+        --background: #0f172a;
+        --surface: #1e293b;
+        --text: #f1f5f9;
+        --muted: #cbd5e1;
+        --border: #334155;
+        --shadow: 0 8px 25px rgba(0,0,0,0.3);
+        color-scheme: dark;
+    }
+}
+
+/* 3. Global Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background var(--transition),
+                color var(--transition);
+}
+
+/* 4. Accessibility */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 15px;
+    z-index: 1000;
+    background: var(--primary);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 6px;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 4px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* 5. Header - Flexbox */
+
+header {
+    background: var(--surface);
+    padding: 25px 6%;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+header h1 {
+    color: var(--primary);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+header p {
+    color: var(--muted);
+    margin: 5px 0 18px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+    background: var(--primary);
+    color: white;
+}
+
+/* 6. Main Layout - CSS Grid */
+
+main {
+    width: min(1100px, 90%);
+    margin: 40px auto;
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+section {
+    background: var(--surface);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform var(--transition);
+}
+
+section:hover {
+    transform: translateY(-4px);
+}
+
+section:first-child {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px 25px;
+}
+
+section h2 {
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-size: 1.6rem;
+}
+
+section p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+section ul {
+    padding-left: 22px;
+}
+
+section li {
+    margin-bottom: 8px;
+}
+
+/* 7. Buttons and Links */
+
+main a:not(nav a) {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    padding: 11px 20px;
+    margin-top: 10px;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+main a:not(nav a):hover {
+    background: var(--secondary);
+    transform: translateY(-2px);
+}
+
+/* 8. Footer */
+
+footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 22px;
+    color: var(--muted);
+}
+
+/* 9. Responsive Design - Tablet */
+
+@media (max-width: 768px) {
+    main {
+        grid-template-columns: 1fr;
+        margin: 25px auto;
+        gap: 18px;
+    }
+
+    section:first-child {
+        grid-column: auto;
+    }
+
+    header {
+        padding: 22px 4%;
+    }
+
+    section {
+        padding: 24px;
+    }
+}
+
+/* 10. Responsive Design - Mobile */
+
+@media (max-width: 480px) {
+    nav {
+        gap: 8px;
+    }
+
+    nav a {
+        padding: 7px 9px;
+        font-size: 14px;
+    }
+
+    main {
+        width: 92%;
+        margin: 20px auto;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    section h2 {
+        font-size: 1.35rem;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* 11. Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
