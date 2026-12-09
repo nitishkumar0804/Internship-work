@@ -1,0 +1,77 @@
+
+import { products } from "./data.js";
+
+const money = value =>
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0
+  }).format(value);
+
+export function productCard(product) {
+  return `
+    <article class="product-card">
+      <a href="#/product/${product.id}">
+        <img
+          class="product-image"
+          src="${product.image}"
+          alt="${product.name}"
+          loading="lazy"
+        >
+      </a>
+
+      <div class="product-info">
+        <span class="product-category">${product.category}</span>
+
+        <h3>
+          <a href="#/product/${product.id}">
+            ${product.name}
+          </a>
+        </h3>
+
+        <div class="muted">
+          ★ ${product.rating} · Demo rating
+        </div>
+
+        <div class="product-bottom">
+          <span class="price">${money(product.price)}</span>
+          <button class="btn small-btn" data-add="${product.id}">
+            Add to cart
+          </button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+export function renderCatalog({
+  search = "",
+  category = "All",
+  sort = "featured"
+} = {}) {
+
+  let list = products.filter(product =>
+    (category === "All" || product.category === category) &&
+    product.name.toLowerCase().includes(search.toLowerCase())
+  );
+
+  if (sort === "low") {
+    list.sort((a, b) => a.price - b.price);
+  }
+
+  if (sort === "high") {
+    list.sort((a, b) => b.price - a.price);
+  }
+
+  if (sort === "rating") {
+    list.sort((a, b) => b.rating - a.rating);
+  }
+
+  return list;
+}
+
+export function productById(id) {
+  return products.find(product => product.id === Number(id));
+}
+
+export { money };
